@@ -1,6 +1,6 @@
 # House Stats — voorstel v1
 
-*Status: goedgekeurd, M1 in uitvoering. Datum: 31 augustus 2026. Map: `C:\Dev\gitjohan\ha_house_stats`.*
+*Status: **v0.1.0 klaar** (M1 t.e.m. M4). Datum: 31 augustus 2026. Map: `C:\Dev\gitjohan\ha_house_stats`.*
 
 ## 1. Hoe ik het zie, in één alinea
 
@@ -76,7 +76,7 @@ flowchart LR
 
 Alle states/attributen zo dat ApexCharts' `data_generator` en markdown-kaarten er direct mee kunnen (lijsten van ints, ISO-timestamps in cycli). Devices: één service-device voor de hoofd-entry (beweging + tellers + weetje), één device per toestel-subentry.
 
-**Service** `huis_statistieken.reset`: `target` = entiteit(en) of niets (= alles van de entry); wist de bijhorende ledgers (met forced write). Diagnostics-download: ledger-dumps, detectorstaat per toestel, backfill-status, bronnenoverzicht.
+**Service** `house_stats.reset`: `target` = entiteit(en) of niets (= alles van de entry); wist de bijhorende ledgers (met forced write). Diagnostics-download: ledger-dumps, detectorstaat per toestel, backfill-status, bronnenoverzicht.
 
 ## 5. Randgevallen die de kern-tests moeten dekken
 

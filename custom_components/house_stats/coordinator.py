@@ -257,6 +257,31 @@ class HouseStatsCoordinator(DataUpdateCoordinator[datetime]):
         self._push(force=True)
         self.hass.async_create_task(self._store.async_save(self._to_store()))
 
+    # ------------------------------------------------------------------ user actions
+
+    async def async_reset(self, unique_ids: set[str] | None) -> None:
+        """Reset counters/ledgers. ``None`` = everything of this entry; otherwise only the
+        structures behind the given entity unique_ids (motion, counter or appliance)."""
+        eid = self.entry.entry_id
+        if unique_ids is None:
+            for ring in (*self.motion.values(), *self.counters.values()):
+                ring.reset()
+            for runtime in self.appliances.values():
+                runtime.ledger.reset()
+        else:
+            for uid in unique_ids:
+                for source, ring in self.motion.items():
+                    if uid == f"{eid}_motion_{source}":
+                        ring.reset()
+                for source, ring in self.counters.items():
+                    if uid == f"{eid}_counter_{source}":
+                        ring.reset()
+                for sid, runtime in self.appliances.items():
+                    if uid in (f"{eid}_{sid}_cycles", f"{eid}_{sid}_running"):
+                        runtime.ledger.reset()
+        self._push(force=True)
+        await self._store.async_save(self._to_store())
+
     # ------------------------------------------------------------------ facts
 
     def fact_of_the_day(self, now: datetime) -> Fact | None:

@@ -1,0 +1,8 @@
+reset:
+  fields:
+    entity_id:
+      required: false
+      selector:
+        entity:
+          integration: house_stats
+          multiple: true

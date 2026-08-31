@@ -90,5 +90,17 @@
         "name": "Draait"
       }
     }
+  },
+  "services": {
+    "reset": {
+      "name": "Resetten",
+      "description": "Statistieken nulzetten: de tellers/grootboeken achter de gekozen entiteiten, of alles als je geen entiteit opgeeft.",
+      "fields": {
+        "entity_id": {
+          "name": "Entiteiten",
+          "description": "House Stats-entiteiten om te resetten; laat leeg om alles te resetten."
+        }
+      }
+    }
   }
 }

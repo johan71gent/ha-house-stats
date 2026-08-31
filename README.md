@@ -1,5 +1,9 @@
 # House Stats for Home Assistant
 
+[![Validate](https://github.com/johan71gent/ha-house-stats/actions/workflows/validate.yml/badge.svg)](https://github.com/johan71gent/ha-house-stats/actions/workflows/validate.yml)
+[![Tests](https://github.com/johan71gent/ha-house-stats/actions/workflows/tests.yml/badge.svg)](https://github.com/johan71gent/ha-house-stats/actions/workflows/tests.yml)
+[![HACS](https://img.shields.io/badge/HACS-custom-orange.svg)](https://hacs.xyz)
+
 Fun behavioural statistics of the house ("weetjes"): motion patterns per sensor
 (rolling 30-day hour/weekday matrices), per-appliance run cycles detected on the
 **power sensor** (duration, kWh, cost), switch-on counters and a rotating Dutch
@@ -14,8 +18,8 @@ Design document: [`docs/VOORSTEL.md`](docs/VOORSTEL.md) (Dutch).
 |---|---|---|
 | M1 | HA-free calculation core + pytest | ✅ |
 | M2 | Config flow with appliance **subentries**, coordinator, storage, entities | ✅ |
-| M3 | Reset service, diagnostics, polish | ⏳ |
-| M4 | HACS packaging, CI, card examples | ⏳ |
+| M3 | Reset service, diagnostics | ✅ |
+| M4 | HACS packaging, CI, card examples | ✅ |
 
 ## Configuration
 
@@ -36,6 +40,70 @@ Design document: [`docs/VOORSTEL.md`](docs/VOORSTEL.md) (Dutch).
 | `sensor.<appliance>_cycles` | cycles this month | `cycles[≤50]{start,end,duration_min,kwh,cost_eur}`, `avg_*`, `kwh_this_month`, `cost_this_month`, `longest_cycle`, `record_day` |
 | `binary_sensor.<appliance>_running` | running now | `cycle_start` |
 | `sensor.house_stats_fact_of_the_day` | the fact (Dutch) | `category`, `all_candidates` |
+
+## Installation
+
+**HACS:** HACS → Integrations → ⋮ → *Custom repositories* → `https://github.com/johan71gent/ha-house-stats` (category *Integration*) → install → restart. Then *Settings → Devices & services → Add integration → "House Stats"*, and add appliances via **Add appliance** on the integration card.
+
+## Service
+
+`house_stats.reset` — resets the counters/ledgers behind the given `entity_id`(s), or everything when called without entities.
+
+## Card examples
+
+Motion heatmap material and cycle lists are attributes, ready for
+[ApexCharts](https://github.com/RomRider/apexcharts-card) `data_generator` and markdown cards.
+
+Motions per hour (rolling 30 days):
+
+```yaml
+type: custom:apexcharts-card
+header: { show: true, title: Gang — bewegingen per uur (30 d) }
+chart_type: bar
+series:
+  - entity: sensor.house_stats_gang_motion
+    data_generator: |
+      return entity.attributes.per_hour.map((v, i) => [i, v]);
+```
+
+Weekday profile of the cat 🐈:
+
+```yaml
+type: custom:apexcharts-card
+header: { show: true, title: Bowke per weekdag }
+chart_type: bar
+series:
+  - entity: sensor.house_stats_bowke_motion
+    data_generator: |
+      const days = ['ma','di','wo','do','vr','za','zo'];
+      return entity.attributes.per_weekday.map((v, i) => [days[i], v]);
+```
+
+Boiler cycle durations (last 50):
+
+```yaml
+type: custom:apexcharts-card
+header: { show: true, title: Boiler — cyclusduur }
+series:
+  - entity: sensor.boiler_cycles
+    data_generator: |
+      return entity.attributes.cycles.map(c => [new Date(c.start).getTime(), c.duration_min]);
+```
+
+Markdown summary:
+
+```yaml
+type: markdown
+content: >
+  💡 {{ states('sensor.house_stats_fact_of_the_day') }}
+
+
+  **Boiler**: {{ states('sensor.boiler_cycles') }} runs deze maand,
+  {{ state_attr('sensor.boiler_cycles', 'kwh_this_month') }} kWh
+  (€ {{ state_attr('sensor.boiler_cycles', 'cost_this_month') }}).
+  Record: {{ (state_attr('sensor.boiler_cycles', 'record_day') or {}).get('count') }} starts
+  op {{ (state_attr('sensor.boiler_cycles', 'record_day') or {}).get('date') }}.
+```
 
 ## Development
 

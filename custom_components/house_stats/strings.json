@@ -72,13 +72,35 @@
   },
   "entity": {
     "sensor": {
-      "motion": { "name": "{source} motion" },
-      "switch_ons": { "name": "{source} switch-ons" },
-      "cycles": { "name": "Cycles" },
-      "fact_of_the_day": { "name": "Fact of the day" }
+      "motion": {
+        "name": "{source} motion"
+      },
+      "switch_ons": {
+        "name": "{source} switch-ons"
+      },
+      "cycles": {
+        "name": "Cycles"
+      },
+      "fact_of_the_day": {
+        "name": "Fact of the day"
+      }
     },
     "binary_sensor": {
-      "running": { "name": "Running" }
+      "running": {
+        "name": "Running"
+      }
+    }
+  },
+  "services": {
+    "reset": {
+      "name": "Reset",
+      "description": "Reset statistics: the counters/ledgers behind the given entities, or everything when no entity is given.",
+      "fields": {
+        "entity_id": {
+          "name": "Entities",
+          "description": "House Stats entities to reset; omit to reset everything."
+        }
+      }
     }
   }
 }
