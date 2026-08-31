@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bronnen",
+        "description": "Kies de bewegingssensors en de lampen/schakelaars waarvan je de aan-schakelingen wil tellen. Toestellen (cyclusdetectie op hun vermogenssensor) voeg je daarna toe via 'Toestel toevoegen' op de integratiekaart.",
+        "data": {
+          "motion_entities": "Bewegingssensors",
+          "counter_entities": "Aan/uit-tellers (lampen, schakelaars)"
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "appliance": {
+      "title": "Toestel",
+      "initiate_flow": {
+        "user": "Toestel toevoegen"
+      },
+      "entry_type": "Toestel",
+      "step": {
+        "user": {
+          "title": "Cyclusdetectie toestel",
+          "description": "Cycli worden gedetecteerd op de vermogenssensor, niet op een schakelaarstatus: een cyclus start als het vermogen boven de drempel komt en eindigt als het onder drempel min hysteresis zakt. Korte dips (pauzes) binnen de tolerantie splitsen een cyclus niet.",
+          "data": {
+            "name": "Naam",
+            "power_entity": "Vermogenssensor (W)",
+            "energy_entity": "Energiesensor (kWh, optioneel)",
+            "price_entity": "Prijssensor (EUR/kWh, optioneel)",
+            "threshold_w": "Aan-drempel (W)",
+            "hysteresis_w": "Hysteresis (W)",
+            "min_duration_s": "Minimale cyclusduur (s)",
+            "dip_tolerance_s": "Dip-tolerantie (s)"
+          },
+          "data_description": {
+            "energy_entity": "Voor exacte kWh per cyclus; zonder wordt de vermogenscurve geïntegreerd.",
+            "price_entity": "Voor de kost per cyclus (tijdgewogen tijdens de run).",
+            "min_duration_s": "Kortere runs worden genegeerd (flikkering).",
+            "dip_tolerance_s": "Hoe lang het vermogen onder het uit-niveau mag blijven voor de cyclus echt eindigt (wasmachinepauzes)."
+          }
+        },
+        "reconfigure": {
+          "title": "Cyclusdetectie toestel",
+          "data": {
+            "name": "Naam",
+            "power_entity": "Vermogenssensor (W)",
+            "energy_entity": "Energiesensor (kWh, optioneel)",
+            "price_entity": "Prijssensor (EUR/kWh, optioneel)",
+            "threshold_w": "Aan-drempel (W)",
+            "hysteresis_w": "Hysteresis (W)",
+            "min_duration_s": "Minimale cyclusduur (s)",
+            "dip_tolerance_s": "Dip-tolerantie (s)"
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "House Stats",
+        "data": {
+          "motion_entities": "Bewegingssensors",
+          "counter_entities": "Aan/uit-tellers (lampen, schakelaars)",
+          "write_interval_s": "Schrijfinterval van de statistieken (s)"
+        },
+        "data_description": {
+          "write_interval_s": "Hoe vaak de tellers een nieuwe waarde wegschrijven. Het tellen zelf gebeurt bij elk event; cyclusstart/-einde en middernacht worden altijd meteen geschreven."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "motion": {
+        "name": "{source} beweging"
+      },
+      "switch_ons": {
+        "name": "{source} schakelingen"
+      },
+      "cycles": {
+        "name": "Cycli"
+      },
+      "fact_of_the_day": {
+        "name": "Weetje van de dag"
+      }
+    },
+    "binary_sensor": {
+      "running": {
+        "name": "Draait"
+      }
+    }
+  }
+}

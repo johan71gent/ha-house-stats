@@ -1,0 +1,14 @@
+{
+  "domain": "house_stats",
+  "name": "House Stats",
+  "codeowners": ["@johan71gent"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/johan71gent/ha-house-stats",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/johan71gent/ha-house-stats/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

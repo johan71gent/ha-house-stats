@@ -1,0 +1,84 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sources",
+        "description": "Pick the motion sensors and the lights/switches whose switch-ons you want counted. Appliances (cycle detection on their power sensor) are added afterwards via 'Add appliance' on the integration card.",
+        "data": {
+          "motion_entities": "Motion sensors",
+          "counter_entities": "On/off counters (lights, switches)"
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "appliance": {
+      "title": "Appliance",
+      "initiate_flow": {
+        "user": "Add appliance"
+      },
+      "entry_type": "Appliance",
+      "step": {
+        "user": {
+          "title": "Appliance cycle detection",
+          "description": "Cycles are detected on the power sensor, not on a switch state: a cycle starts when power rises above the threshold and ends when it drops below threshold minus hysteresis. Short dips (pauses) within the tolerance do not split a cycle.",
+          "data": {
+            "name": "Name",
+            "power_entity": "Power sensor (W)",
+            "energy_entity": "Energy sensor (kWh, optional)",
+            "price_entity": "Price sensor (EUR/kWh, optional)",
+            "threshold_w": "On-threshold (W)",
+            "hysteresis_w": "Hysteresis (W)",
+            "min_duration_s": "Minimum cycle duration (s)",
+            "dip_tolerance_s": "Dip tolerance (s)"
+          },
+          "data_description": {
+            "energy_entity": "Used for exact kWh per cycle; without it the power curve is integrated.",
+            "price_entity": "Used for the cost per cycle (time-weighted during the run).",
+            "min_duration_s": "Runs shorter than this are ignored (flicker).",
+            "dip_tolerance_s": "How long power may stay below the off-level before the cycle really ends (washing-machine pauses)."
+          }
+        },
+        "reconfigure": {
+          "title": "Appliance cycle detection",
+          "data": {
+            "name": "Name",
+            "power_entity": "Power sensor (W)",
+            "energy_entity": "Energy sensor (kWh, optional)",
+            "price_entity": "Price sensor (EUR/kWh, optional)",
+            "threshold_w": "On-threshold (W)",
+            "hysteresis_w": "Hysteresis (W)",
+            "min_duration_s": "Minimum cycle duration (s)",
+            "dip_tolerance_s": "Dip tolerance (s)"
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "House Stats",
+        "data": {
+          "motion_entities": "Motion sensors",
+          "counter_entities": "On/off counters (lights, switches)",
+          "write_interval_s": "Update interval of the statistics (s)"
+        },
+        "data_description": {
+          "write_interval_s": "How often the counters write a new state. Counting itself happens on every event; cycle starts/ends and midnight are always written immediately."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "motion": { "name": "{source} motion" },
+      "switch_ons": { "name": "{source} switch-ons" },
+      "cycles": { "name": "Cycles" },
+      "fact_of_the_day": { "name": "Fact of the day" }
+    },
+    "binary_sensor": {
+      "running": { "name": "Running" }
+    }
+  }
+}
