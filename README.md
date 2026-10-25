@@ -2,7 +2,7 @@
 
 [![Validate](https://github.com/johan71gent/ha-house-stats/actions/workflows/validate.yml/badge.svg)](https://github.com/johan71gent/ha-house-stats/actions/workflows/validate.yml)
 [![Tests](https://github.com/johan71gent/ha-house-stats/actions/workflows/tests.yml/badge.svg)](https://github.com/johan71gent/ha-house-stats/actions/workflows/tests.yml)
-[![HACS](https://img.shields.io/badge/HACS-custom-orange.svg)](https://hacs.xyz)
+[![HACS](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/default)
 
 Fun behavioural statistics of the house ("weetjes"): motion patterns per sensor
 (rolling 30-day hour/weekday matrices), per-appliance run cycles detected on the
@@ -43,7 +43,18 @@ Design document: [`docs/VOORSTEL.md`](docs/VOORSTEL.md) (Dutch).
 
 ## Installation
 
-**HACS:** HACS → Integrations → ⋮ → *Custom repositories* → `https://github.com/johan71gent/ha-house-stats` (category *Integration*) → install → restart. Then *Settings → Devices & services → Add integration → "House Stats"*, and add appliances via **Add appliance** on the integration card.
+House Stats is in the HACS default store, so no custom repository is needed.
+
+1. **HACS** → search for *House Stats* → **Download** → restart Home Assistant.
+   Or open it directly:
+   [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=johan71gent&repository=ha-house-stats&category=integration)
+2. *Settings → Devices & services → Add integration → "House Stats"*.
+3. Add appliances via **Add appliance** on the integration card.
+
+**Manual:** copy `custom_components/house_stats` into your `config/custom_components/` folder and restart.
+
+Requires Home Assistant 2025.7 or newer. The brand icon and logo ship inside the integration
+(`brand/` folder) and are shown from Home Assistant 2026.3 onwards.
 
 ## Service
 
